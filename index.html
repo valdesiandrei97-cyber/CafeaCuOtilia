@@ -41,7 +41,7 @@ small{margin-top:48px;font-size:1rem}
 <section class="s on" id="start">
   <svg id="arch" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <h1>Ai primit ceva.</h1>
-  <p>Nu e virus. Promit.</p>
+  <p>Vezi pe ce apesi, sa nu-mi stirci toata munca.</p>
   <button id="go">Începe</button>
 </section>
 
@@ -62,14 +62,14 @@ small{margin-top:48px;font-size:1rem}
     <path d="M316 205h36v14q0 12-18 12t-18-12zM352 209q14 2 0 13M308 232h54" fill="#eef2f4" stroke="#eef2f4" stroke-width="3"/>
     <path class="steam" d="M326 198q-10-14 0-28t0-28M342 198q10-14 0-28t0-28" stroke="#eef2f4" stroke-width="3" fill="none" opacity=".6"/>
   </svg>
-  <p id="msg">Calculatorul e bine. Windows-ul e la locul lui. Doar locul ăsta e încă liber.</p>
+  <p id="msg">Telefonul e bine, stai linistita.</p>
   <button id="ok">Accept</button>
 </section>
 
 <section class="s" id="final">
   <h1>Accepted.</h1>
   <p>No stress, no date.<br>Doar o cafea, restul vedem.</p>
-  <p style="margin-top:32px">Aștept pe IG să-mi spui ce alte invitații <span id="w">de date</span> ai avut, mai mișto decât asta.</p>
+  <p style="margin-top:32px">Aștept pe IG să-mi spui ce alte invitații <span id="w">de date</span> ai avut, mai mișto decat asta.</p>
   <a class="btn" href="https://instagram.com/andreigheo" target="_blank" rel="noopener">Scrie-mi pe IG</a>
   <small>Concepted de „băiatu cu bulina neagră care se joacă” <span class="dot"></span></small>
 </section>
@@ -91,8 +91,8 @@ function ask(label){return new Promise(res=>{const b=document.createElement('but
 $('go').onclick=async()=>{
   show('bios');
   await run(['CafeaBIOS (C) 2027, v4.04','CPU: Overthinking Core i9 @ 5.00 GHz','Memory Test: 16384 MB OK','Detecting drives... C:\\ found','Booting Windows...',''],420);
-  await run(['WARNING: tasta apăsată nu trebuia apăsată.'],900,'y');
-  await ask('OK (ce poate să se întâmple?)');
+  await run(['WARNING: Butonul nu trebuia apasat, ce ai facut Otilia???.'],900,'y');
+  await ask('OK (ce Ce poate să se întâmple?)');
   await run(['ERROR 0xC0FFEE: WRONG BUTTON PRESSED','Inițiez ștergerea...'],700,'r');
   const files=['System32\\kernel32.dll','System32\\drivers\\mouse.sys','Users\\Tu\\Poze_vacanta (2.314 fișiere)','Users\\Tu\\Documente\\IMPORTANT_final_v7.docx','Users\\Tu\\Playlist_preferat','Program Files\\Rabdare.exe','Windows\\explorer.exe','Windows\\*.*'];
   await run(files.map(f=>'Deleted: C:\\'+f),260);
@@ -102,10 +102,10 @@ $('go').onclick=async()=>{
   await ask('Anulează! Anulează!');
   await run(['Access denied. E prea târziu.',"> I'm a disaster."],1100,'r');
   $('bios').classList.add('bsod');$('log').textContent='';
-  await run([':(','','PC-ul tău a întâmpinat o problemă: tu.','Colectăm dovezile... 100%','','Stop code: USER_PRESSED_THE_WRONG_BUTTON'],700);
+  await run([':(','','Telefonul tau a întâmpinat o problemă: tu.','Colectăm dovezile... 100%','','Stop code: USER_PRESSED_THE_WRONG_BUTTON'],700);
   await wait(2200);
   $('bios').classList.remove('bsod');$('log').textContent='';
-  await run(['Glumeam.','N-ai stricat nimic. De data asta.','','Restaurez sistemul...','Găsit: 1 masă, 2 scaune, 1 cafea.'],900,'g');
+  await run(['Glumeam.','N-ai stricat nimic. De data asta.','','Resetez telefonul...','Găsit: 1 masă, 2 scaune, 1 cafea.'],900,'g');
   await wait(1200);
   show('masa');
 };
