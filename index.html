@@ -73,7 +73,9 @@ small{margin-top:48px;font-size:1rem}
   <a class="btn" href="https://instagram.com/andreigheo" target="_blank" rel="noopener">Scrie-mi pe IG</a>
   <small>Concepted de „băiatu cu bulina neagră care se joacă” <span class="dot"></span></small>
 </section>
-
+<audio id="backgroundMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
 <script>
 const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms));
 const show=id=>document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id===id));
@@ -119,8 +121,5 @@ $('ok').onclick=async()=>{
 };
   
 </script>
- <audio id="backgroundMusic" autoplay loop preload="auto">
-    <source src="music.mp3" type="audio/mpeg">
-</audio>
 </body>
 </html>
