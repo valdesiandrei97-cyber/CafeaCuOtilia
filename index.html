@@ -78,59 +78,172 @@ small{margin-top:48px;font-size:1rem}
 </audio>
 
 <script>
- $('go').onclick=async()=>{
+ ```javascript
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+const show = id => document.querySelectorAll('.s').forEach(s =>
+  s.classList.toggle('on', s.id === id)
+);
+
+// Fundal: fatada cu arcade, fronton si linii de cota
+let d = 'M0 560H800M40 180H760M40 200H760M40 180L400 50L760 180M400 20V580';
+
+for (let x = 70; x < 730; x += 110) {
+  d += `M${x} 560V330a40 40 0 0 1 80 0V560M${x+15} 560V335a25 25 0 0 1 50 0V560M${x} 225h80v60h-80zM${x+40} 225v60`;
+}
+
+for (let x = 50; x <= 750; x += 100) {
+  d += `M${x-8} 575l16-16M${x} 550V585`;
+}
+
+$('arch').innerHTML = `<path d="${d}M50 567H750"/><circle cx="400" cy="125" r="34"/>`;
+
+function line(t, c) {
+  const e = document.createElement('div');
+  if (c) e.className = c;
+  e.textContent = t || ' ';
+  $('log').append(e);
+  $('bios').scrollTop = 1e6;
+  return e;
+}
+
+async function run(list, ms, c) {
+  for (const t of list) {
+    line(t, c);
+    await wait(ms);
+  }
+}
+
+function ask(label) {
+  return new Promise(res => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.onclick = () => {
+      b.remove();
+      res();
+    };
+    $('log').append(b);
+    $('bios').scrollTop = 1e6;
+  });
+}
+
+// BUTONUL INCEPE + MUZICA
+$('go').onclick = async () => {
+
   const music = $('backgroundMusic');
   music.volume = 0.3;
 
   music.play().catch(error => {
-    console.error("Music error:", error);
+    console.error('Music error:', error);
   });
 
   show('bios');
-   
-const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms));
-const show=id=>document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id===id));
 
-// fundal: fațadă cu arcade, fronton și linii de cotă
-let d='M0 560H800M40 180H760M40 200H760M40 180L400 50L760 180M400 20V580';
-for(let x=70;x<730;x+=110){d+=`M${x} 560V330a40 40 0 0 1 80 0V560M${x+15} 560V335a25 25 0 0 1 50 0V560M${x} 225h80v60h-80zM${x+40} 225v60`}
-for(let x=50;x<=750;x+=100)d+=`M${x-8} 575l16-16M${x} 550V585`;
-$('arch').innerHTML=`<path d="${d}M50 567H750"/><circle cx="400" cy="125" r="34"/>`;
+  await run([
+    'CafeaBIOS (C) 2027, v4.04',
+    'CPU: Overthinking Core i9 @ 5.00 GHz',
+    'Memory Test: 16384 MB OK',
+    'Detecting drives... C:\\ found',
+    'Booting Windows...',
+    ''
+  ], 420);
 
-function line(t,c){const e=document.createElement('div');if(c)e.className=c;e.textContent=t||' ';$('log').append(e);$('bios').scrollTop=1e6;return e}
-async function run(list,ms,c){for(const t of list){line(t,c);await wait(ms)}}
-function ask(label){return new Promise(res=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{b.remove();res()};$('log').append(b);$('bios').scrollTop=1e6})}
+  await run([
+    'WARNING: Butonul nu trebuia apasat, ce ai facut Otilia???.'
+  ], 900, 'y');
 
-$('go').onclick=async()=>{
-  show('bios');
-  await run(['CafeaBIOS (C) 2027, v4.04','CPU: Overthinking Core i9 @ 5.00 GHz','Memory Test: 16384 MB OK','Detecting drives... C:\\ found','Booting Windows...',''],420);
-  await run(['WARNING: Butonul nu trebuia apasat, ce ai facut Otilia???.'],900,'y');
   await ask('OK (ce Ce poate să se întâmple?)');
-  await run(['ERROR 0xC0FFEE: WRONG BUTTON PRESSED','Inițiez ștergerea...'],700,'r');
-  const files=['System32\\kernel32.dll','System32\\drivers\\mouse.sys','Users\\Tu\\Poze_vacanta (2.314 fișiere)','Users\\Tu\\Documente\\IMPORTANT_final_v7.docx','Users\\Tu\\Playlist_preferat','Program Files\\Rabdare.exe','Windows\\explorer.exe','Windows\\*.*'];
-  await run(files.map(f=>'Deleted: C:\\'+f),260);
-  const p=line('','y');
-  for(let i=0;i<=100;i+=4){p.textContent=`Dezinstalare Windows [${'#'.repeat(i/5|0).padEnd(20,'.')}] ${i}%`;await wait(110)}
-  await run(['','OPERATING SYSTEM NOT FOUND','Iar ai reușit.'],900,'r');
+
+  await run([
+    'ERROR 0xC0FFEE: WRONG BUTTON PRESSED',
+    'Inițiez ștergerea...'
+  ], 700, 'r');
+
+  const files = [
+    'System32\\kernel32.dll',
+    'System32\\drivers\\mouse.sys',
+    'Users\\Tu\\Poze_vacanta (2.314 fișiere)',
+    'Users\\Tu\\Documente\\IMPORTANT_final_v7.docx',
+    'Users\\Tu\\Playlist_preferat',
+    'Program Files\\Rabdare.exe',
+    'Windows\\explorer.exe',
+    'Windows\\*.*'
+  ];
+
+  await run(files.map(f => 'Deleted: C:\\' + f), 260);
+
+  const p = line('', 'y');
+
+  for (let i = 0; i <= 100; i += 4) {
+    p.textContent = `Dezinstalare Windows [${'#'.repeat(i/5|0).padEnd(20,'.')}] ${i}%`;
+    await wait(110);
+  }
+
+  await run([
+    '',
+    'OPERATING SYSTEM NOT FOUND',
+    'Iar ai reușit.'
+  ], 900, 'r');
+
   await ask('Anulează! Anulează!');
-  await run(['Access denied. E prea târziu.',"> I'm a disaster."],1100,'r');
-  $('bios').classList.add('bsod');$('log').textContent='';
-  await run([':(','','Telefonul tau a întâmpinat o problemă: tu.','Colectăm dovezile... 100%','','Stop code: USER_PRESSED_THE_WRONG_BUTTON'],700);
+
+  await run([
+    'Access denied. E prea târziu.',
+    "> I'm a disaster."
+  ], 1100, 'r');
+
+  $('bios').classList.add('bsod');
+  $('log').textContent = '';
+
+  await run([
+    ':(',
+    '',
+    'Telefonul tau a întâmpinat o problemă: tu.',
+    'Colectăm dovezile... 100%',
+    '',
+    'Stop code: USER_PRESSED_THE_WRONG_BUTTON'
+  ], 700);
+
   await wait(2200);
-  $('bios').classList.remove('bsod');$('log').textContent='';
-  await run(['Glumeam.','N-ai stricat nimic. De data asta.','','Resetez telefonul...','Găsit: 1 masă, 2 scaune, 1 cafea.'],900,'g');
+
+  $('bios').classList.remove('bsod');
+  $('log').textContent = '';
+
+  await run([
+    'Glumeam.',
+    'N-ai stricat nimic. De data asta.',
+    '',
+    'Resetez telefonul...',
+    'Găsit: 1 masă, 2 scaune, 1 cafea.'
+  ], 900, 'g');
+
   await wait(1200);
   show('masa');
 };
 
-$('ok').onclick=async()=>{
+// BUTONUL ACCEPT
+$('ok').onclick = async () => {
   show('final');
-  const w=$('w');
-  await wait(2500);w.classList.add('sel');await wait(900);w.classList.remove('sel');
-  while(w.textContent){w.textContent=w.textContent.slice(0,-1);await wait(110)}
-  for(const ch of 'la cafea'){w.textContent+=ch;await wait(130)}
+
+  const w = $('w');
+
+  await wait(2500);
+  w.classList.add('sel');
+
+  await wait(900);
+  w.classList.remove('sel');
+
+  while (w.textContent) {
+    w.textContent = w.textContent.slice(0, -1);
+    await wait(110);
+  }
+
+  for (const ch of 'la cafea') {
+    w.textContent += ch;
+    await wait(130);
+  }
 };
-  
 </script>
 </body>
 </html>
