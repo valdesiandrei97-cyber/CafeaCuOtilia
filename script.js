@@ -1,6 +1,9 @@
-const music = document.getElementById("backgroundMusic");
+const music = $('backgroundMusic');
 
-function startMusic() {
-    music.volume = 0.3;
-    music.play();
-}
+music.volume = 0.3;
+
+window.addEventListener('load', () => {
+    music.play().catch(() => {
+        console.log("Autoplay blocked by browser");
+    });
+});
