@@ -76,22 +76,18 @@ small{margin-top:48px;font-size:1rem}
 <audio id="backgroundMusic" loop preload="auto">
     <source src="./music.mp3" type="audio/mpeg">
 </audio>
+
 <script>
-  $('go').onclick = async () => {
-    const music = document.getElementById('backgroundMusic');
+ $('go').onclick=async()=>{
+  const music = $('backgroundMusic');
+  music.volume = 0.3;
 
-    music.volume = 0.3;
+  music.play().catch(error => {
+    console.error("Music error:", error);
+  });
 
-    music.currentTime = 0;
-
-    music.play().catch(error => {
-        console.error("Music playback failed:", error);
-    });
-
-    show('bios');
-
-    // Restul codului tau ramane aici
-};
+  show('bios');
+   
 const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms));
 const show=id=>document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id===id));
 
