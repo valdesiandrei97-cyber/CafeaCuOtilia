@@ -1,9 +1,14 @@
-const music = $('backgroundMusic');
+$('go').onclick = async () => {
 
-music.volume = 0.3;
+  // START MUSIC
+  const music = $('backgroundMusic');
+  music.volume = 0.3;
 
-window.addEventListener('load', () => {
-    music.play().catch(() => {
-        console.log("Autoplay blocked by browser");
-    });
-});
+  try {
+    await music.play();
+  } catch (error) {
+    console.error("Music error:", error);
+  }
+
+  // START GAME
+  show('bios');
