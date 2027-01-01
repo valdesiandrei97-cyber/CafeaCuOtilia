@@ -74,9 +74,24 @@ small{margin-top:48px;font-size:1rem}
   <small>Concepted de „băiatu cu bulina neagră care se joacă” <span class="dot"></span></small>
 </section>
 <audio id="backgroundMusic" loop preload="auto">
-    <source src="music.mp3" type="audio/mpeg">
+    <source src="./music.mp3" type="audio/mpeg">
 </audio>
 <script>
+  $('go').onclick = async () => {
+    const music = document.getElementById('backgroundMusic');
+
+    music.volume = 0.3;
+
+    music.currentTime = 0;
+
+    music.play().catch(error => {
+        console.error("Music playback failed:", error);
+    });
+
+    show('bios');
+
+    // Restul codului tau ramane aici
+};
 const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms));
 const show=id=>document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id===id));
 
