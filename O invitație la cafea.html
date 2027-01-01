@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>O invitație la cafea</title>
+<meta name="claude:search" content="O invitație interactivă la cafea în română. Începe pe un desen de arhitectură, trece printr-un fals crash de BIOS și ajunge la o masă cu cafea și un scaun liber.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#17324d;color:#eef2f4;font:500 1.25rem/1.5 "Cormorant Garamond",Georgia,serif;overflow:hidden}
+.s{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:auto}
+.s.on{display:flex}
+h1{font-size:clamp(2.4rem,9vw,4.5rem);line-height:1.05;font-weight:600}
+button,.btn{font:600 1.15rem "Cormorant Garamond",Georgia,serif;padding:12px 38px;margin-top:24px;border:1px solid currentColor;background:#eef2f4;color:#17324d;cursor:pointer;text-decoration:none}
+button:focus-visible,.btn:focus-visible{outline:3px solid #e0a458;outline-offset:3px}
+#arch{position:absolute;inset:0;width:100%;height:100%;stroke:#8fb4d1;fill:none;opacity:.35}
+#start>*:not(svg){position:relative}
+#bios{background:#000;color:#c8c8c8;justify-content:flex-start;align-items:stretch;text-align:left;font:400 clamp(11px,3.2vw,14px)/1.55 "IBM Plex Mono",monospace}
+#log{white-space:pre-wrap;word-break:break-word}
+#log .r{color:#ff5c5c}#log .y{color:#ffd45c}#log .g{color:#6ee087}
+#bios.bsod{background:#0a3fa8;color:#fff}
+#bios button{font-family:"IBM Plex Mono",monospace;font-size:.95rem;align-self:flex-start;margin:14px 0}
+#masa{background:linear-gradient(#2a211d 62%,#1a1412 62%)}
+#masa svg{width:min(100%,560px);max-height:52vh}
+.steam{stroke-dasharray:18 14;animation:st 2.4s linear infinite}
+@keyframes st{to{stroke-dashoffset:-64}}
+#masa p{max-width:28ch}
+#final{background:#efe9df;color:#2a211d}
+#final p{max-width:26ch;font-size:1.6rem}
+#w{border-right:2px solid #2a211d;transition:background .3s}
+#w.sel{background:#e0a458}
+.dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#000}
+small{margin-top:48px;font-size:1rem}
+@media(prefers-reduced-motion:reduce){.steam{animation:none}}
+</style>
+</head>
+<body>
+
+<section class="s on" id="start">
+  <svg id="arch" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <h1>Ai primit ceva.</h1>
+  <p>Nu e virus. Promit.</p>
+  <button id="go">Începe</button>
+</section>
+
+<section class="s" id="bios" aria-live="polite"><div id="log"></div></section>
+
+<section class="s" id="masa">
+  <svg viewBox="0 0 560 360" role="img" aria-label="O masă cu o cafea, o siluetă care așteaptă și un scaun liber">
+    <path d="M280 0V45" stroke="#000" stroke-width="3"/>
+    <path d="M245 75Q280 20 315 75Z" fill="#e0a458"/>
+    <path d="M250 76L120 340H440L310 76Z" fill="#ffd89a" opacity=".1"/>
+    <ellipse cx="280" cy="335" rx="220" ry="18" fill="#000" opacity=".4"/>
+    <g fill="#0b0807"><circle cx="118" cy="125" r="30"/><path d="M80 250Q75 165 122 160Q165 165 160 225L215 232V248L150 252Z"/></g>
+    <g stroke="#8a6248" stroke-width="10" fill="none" stroke-linecap="round">
+      <path d="M72 165V335M72 255H155V335"/>
+      <path d="M488 165V335M488 255H405V335M488 185H466"/>
+    </g>
+    <g stroke="#c49a74" stroke-width="12" stroke-linecap="round"><path d="M165 235H395M280 238V330M235 332H325"/></g>
+    <path d="M316 205h36v14q0 12-18 12t-18-12zM352 209q14 2 0 13M308 232h54" fill="#eef2f4" stroke="#eef2f4" stroke-width="3"/>
+    <path class="steam" d="M326 198q-10-14 0-28t0-28M342 198q10-14 0-28t0-28" stroke="#eef2f4" stroke-width="3" fill="none" opacity=".6"/>
+  </svg>
+  <p id="msg">Calculatorul e bine. Windows-ul e la locul lui. Doar locul ăsta e încă liber.</p>
+  <button id="ok">Accept</button>
+</section>
+
+<section class="s" id="final">
+  <h1>Accepted.</h1>
+  <p>No stress, no date.<br>Doar o cafea, restul vedem.</p>
+  <p style="margin-top:32px">Aștept pe IG să-mi spui ce alte invitații <span id="w">de date</span> ai avut, mai mișto decât asta.</p>
+  <a class="btn" href="https://instagram.com/andreigheo" target="_blank" rel="noopener">Scrie-mi pe IG</a>
+  <small>Concepted de „băiatu cu bulina neagră care se joacă” <span class="dot"></span></small>
+</section>
+
+<script>
+const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms));
+const show=id=>document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id===id));
+
+// fundal: fațadă cu arcade, fronton și linii de cotă
+let d='M0 560H800M40 180H760M40 200H760M40 180L400 50L760 180M400 20V580';
+for(let x=70;x<730;x+=110){d+=`M${x} 560V330a40 40 0 0 1 80 0V560M${x+15} 560V335a25 25 0 0 1 50 0V560M${x} 225h80v60h-80zM${x+40} 225v60`}
+for(let x=50;x<=750;x+=100)d+=`M${x-8} 575l16-16M${x} 550V585`;
+$('arch').innerHTML=`<path d="${d}M50 567H750"/><circle cx="400" cy="125" r="34"/>`;
+
+function line(t,c){const e=document.createElement('div');if(c)e.className=c;e.textContent=t||' ';$('log').append(e);$('bios').scrollTop=1e6;return e}
+async function run(list,ms,c){for(const t of list){line(t,c);await wait(ms)}}
+function ask(label){return new Promise(res=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{b.remove();res()};$('log').append(b);$('bios').scrollTop=1e6})}
+
+$('go').onclick=async()=>{
+  show('bios');
+  await run(['CafeaBIOS (C) 2027, v4.04','CPU: Overthinking Core i9 @ 5.00 GHz','Memory Test: 16384 MB OK','Detecting drives... C:\\ found','Booting Windows...',''],420);
+  await run(['WARNING: tasta apăsată nu trebuia apăsată.'],900,'y');
+  await ask('OK (ce poate să se întâmple?)');
+  await run(['ERROR 0xC0FFEE: WRONG BUTTON PRESSED','Inițiez ștergerea...'],700,'r');
+  const files=['System32\\kernel32.dll','System32\\drivers\\mouse.sys','Users\\Tu\\Poze_vacanta (2.314 fișiere)','Users\\Tu\\Documente\\IMPORTANT_final_v7.docx','Users\\Tu\\Playlist_preferat','Program Files\\Rabdare.exe','Windows\\explorer.exe','Windows\\*.*'];
+  await run(files.map(f=>'Deleted: C:\\'+f),260);
+  const p=line('','y');
+  for(let i=0;i<=100;i+=4){p.textContent=`Dezinstalare Windows [${'#'.repeat(i/5|0).padEnd(20,'.')}] ${i}%`;await wait(110)}
+  await run(['','OPERATING SYSTEM NOT FOUND','Iar ai reușit.'],900,'r');
+  await ask('Anulează! Anulează!');
+  await run(['Access denied. E prea târziu.',"> I'm a disaster."],1100,'r');
+  $('bios').classList.add('bsod');$('log').textContent='';
+  await run([':(','','PC-ul tău a întâmpinat o problemă: tu.','Colectăm dovezile... 100%','','Stop code: USER_PRESSED_THE_WRONG_BUTTON'],700);
+  await wait(2200);
+  $('bios').classList.remove('bsod');$('log').textContent='';
+  await run(['Glumeam.','N-ai stricat nimic. De data asta.','','Restaurez sistemul...','Găsit: 1 masă, 2 scaune, 1 cafea.'],900,'g');
+  await wait(1200);
+  show('masa');
+};
+
+$('ok').onclick=async()=>{
+  show('final');
+  const w=$('w');
+  await wait(2500);w.classList.add('sel');await wait(900);w.classList.remove('sel');
+  while(w.textContent){w.textContent=w.textContent.slice(0,-1);await wait(110)}
+  for(const ch of 'la cafea'){w.textContent+=ch;await wait(130)}
+};
+</script>
+</body>
+</html>
