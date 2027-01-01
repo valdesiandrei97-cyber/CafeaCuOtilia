@@ -117,9 +117,10 @@ $('ok').onclick=async()=>{
   while(w.textContent){w.textContent=w.textContent.slice(0,-1);await wait(110)}
   for(const ch of 'la cafea'){w.textContent+=ch;await wait(130)}
 };
-  <audio id="backgroundMusic" loop>
-    <source src="assets/music.mp3" type="audio/mpeg">
-</audio>
+  
 </script>
+  <audio id="backgroundMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
 </body>
 </html>
